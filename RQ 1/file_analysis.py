@@ -1,0 +1,142 @@
+"""File-level analysis for RQ1."""
+
+from pathlib import Path
+from typing import Sequence
+
+import pandas as pd
+
+JOIN_KEYS = ["tool", "repo_name", "pr_number"]
+REQUIRED_PR_COLUMNS = [*JOIN_KEYS, "n_spec_files"]
+REQUIRED_FILE_COLUMNS = [*JOIN_KEYS, "file_path", "is_spec", "is_code"]
+COUNT_COLUMNS = ["spec_files", "code_files", "total_files"]
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_DIR / "specmine-official" / "data"
+RESULTS_DIR = Path(__file__).resolve().parent / "results"
+
+
+def _require_columns(
+    frame: pd.DataFrame, required: Sequence[str], frame_name: str
+) -> None:
+    missing = sorted(set(required) - set(frame.columns))
+    if missing:
+        raise ValueError(f"{frame_name} is missing required columns: {missing}")
+
+
+def deduplicate_file_records(files: pd.DataFrame) -> pd.DataFrame:
+    """Keep one row per PR/file path and preserve positive classifications."""
+    _require_columns(files, REQUIRED_FILE_COLUMNS, "File records")
+    records = files.copy()
+    for column in ("is_spec", "is_code"):
+        records[column] = records[column].fillna(False).astype(bool)
+    return (
+        records.groupby([*JOIN_KEYS, "file_path"], as_index=False, dropna=False)
+        .agg(is_spec=("is_spec", "max"), is_code=("is_code", "max"))
+    )
+
+
+def select_eligible_prs(prs: pd.DataFrame) -> pd.DataFrame:
+    """Select PRs with a visible specification file in the net file listing."""
+    _require_columns(prs, REQUIRED_PR_COLUMNS, "Pull requests")
+    return prs.loc[prs["n_spec_files"].gt(0)].copy()
+
+
+def calculate_file_counts(
+    prs: pd.DataFrame, files: pd.DataFrame
+) -> pd.DataFrame:
+    """Calculate unique file counts for each eligible specification PR."""
+    eligible = select_eligible_prs(prs)
+    unique_files = deduplicate_file_records(files)
+    file_counts = (
+        unique_files.groupby(JOIN_KEYS, as_index=False)
+        .agg(
+            spec_files=("is_spec", "sum"),
+            code_files=("is_code", "sum"),
+            total_files=("file_path", "nunique"),
+        )
+    )
+    analysis = eligible.merge(
+        file_counts, on=JOIN_KEYS, how="left", indicator=True, validate="one_to_one"
+    )
+    missing = analysis["_merge"].eq("left_only")
+    if missing.any():
+        missing_keys = analysis.loc[missing, JOIN_KEYS].to_dict("records")
+        raise ValueError(
+            "Eligible PRs have no file-level records: "
+            f"{missing_keys[:5]}"
+        )
+    return analysis.drop(columns="_merge")
+
+
+def descriptive_statistics(analysis: pd.DataFrame) -> pd.DataFrame:
+    """Return descriptive statistics for the file-count measures."""
+    missing = sorted(set(COUNT_COLUMNS) - set(analysis.columns))
+    if missing:
+        raise ValueError(f"Analysis is missing count columns: {missing}")
+    return analysis[COUNT_COLUMNS].describe().T
+
+
+def common_file_change_patterns(analysis: pd.DataFrame) -> pd.Series:
+    """Count specification-only and specification-plus-code PRs."""
+    code_changed = analysis["code_files"].gt(0)
+    return pd.Series(
+        {
+            "spec_plus_code": int(code_changed.sum()),
+            "spec_only": int((~code_changed).sum()),
+        },
+        name="pr_count",
+    )
+
+
+def distribution_summary(
+    analysis: pd.DataFrame, column: str = "code_files"
+) -> dict[str, float | int]:
+    """Summarize spread and Tukey outliers for a file-count column."""
+    if column not in analysis:
+        raise ValueError(f"Analysis is missing column: {column}")
+    values = analysis[column].dropna()
+    if values.empty:
+        raise ValueError(f"Analysis column is empty: {column}")
+    first_quartile, third_quartile = values.quantile([0.25, 0.75])
+    iqr = third_quartile - first_quartile
+    upper_fence = third_quartile + 1.5 * iqr
+    return {
+        "count": int(values.size),
+        "mean": float(values.mean()),
+        "median": float(values.median()),
+        "std": float(values.std()),
+        "min": float(values.min()),
+        "max": float(values.max()),
+        "q1": float(first_quartile),
+        "q3": float(third_quartile),
+        "iqr": float(iqr),
+        "upper_fence": float(upper_fence),
+        "outlier_count": int(values.gt(upper_fence).sum()),
+        "p95": float(values.quantile(0.95)),
+    }
+
+
+def run_analysis() -> pd.DataFrame:
+    """Run the file-level analysis and write all tabular outputs."""
+    prs = pd.read_parquet(DATA_DIR / "pull_requests.parquet")
+    files = pd.read_parquet(DATA_DIR / "pr_files.parquet")
+    analysis = calculate_file_counts(prs, files)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    descriptive_statistics(analysis).to_csv(RESULTS_DIR / "file_statistics.csv")
+    analysis.to_csv(RESULTS_DIR / "pr_file_counts.csv", index=False)
+    common_file_change_patterns(analysis).to_frame().to_csv(
+        RESULTS_DIR / "file_change_patterns.csv", index_label="pattern"
+    )
+    summary = distribution_summary(analysis)
+    summary["pearson_correlation"] = float(
+        analysis["spec_files"].corr(analysis["code_files"])
+    )
+    pd.Series(summary, name="value").to_frame().to_csv(
+        RESULTS_DIR / "distribution_summary.csv", index_label="metric"
+    )
+    return analysis
+
+
+if __name__ == "__main__":
+    from visualize import create_visualizations
+
+    create_visualizations(run_analysis())
