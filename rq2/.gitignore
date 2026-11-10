@@ -1,0 +1,5 @@
+
+specmine-official/
+__pycache__/
+*.pyc
+.DS_Store
