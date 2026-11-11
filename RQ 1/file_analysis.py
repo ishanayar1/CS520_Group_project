@@ -5,9 +5,9 @@ from typing import Sequence
 
 import pandas as pd
 
-JOIN_KEYS = ["tool", "repo_name", "pr_number"]
-REQUIRED_PR_COLUMNS = [*JOIN_KEYS, "n_spec_files"]
-REQUIRED_FILE_COLUMNS = [*JOIN_KEYS, "file_path", "is_spec", "is_code"]
+PR_KEYS = ["repo_name", "pr_number"]
+REQUIRED_PR_COLUMNS = [*PR_KEYS, "n_spec_files"]
+REQUIRED_FILE_COLUMNS = [*PR_KEYS, "file_path", "is_spec", "is_code"]
 COUNT_COLUMNS = ["spec_files", "code_files", "total_files"]
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_DIR / "specmine-official" / "data"
@@ -29,7 +29,7 @@ def deduplicate_file_records(files: pd.DataFrame) -> pd.DataFrame:
     for column in ("is_spec", "is_code"):
         records[column] = records[column].fillna(False).astype(bool)
     return (
-        records.groupby([*JOIN_KEYS, "file_path"], as_index=False, dropna=False)
+        records.groupby([*PR_KEYS, "file_path"], as_index=False, dropna=False)
         .agg(is_spec=("is_spec", "max"), is_code=("is_code", "max"))
     )
 
@@ -37,7 +37,11 @@ def deduplicate_file_records(files: pd.DataFrame) -> pd.DataFrame:
 def select_eligible_prs(prs: pd.DataFrame) -> pd.DataFrame:
     """Select PRs with a visible specification file in the net file listing."""
     _require_columns(prs, REQUIRED_PR_COLUMNS, "Pull requests")
-    return prs.loc[prs["n_spec_files"].gt(0)].copy()
+    eligible = prs.loc[prs["n_spec_files"].gt(0)].copy()
+    return (
+        eligible.groupby(PR_KEYS, as_index=False)
+        .agg(n_spec_files=("n_spec_files", "max"))
+    )
 
 
 def calculate_file_counts(
@@ -47,7 +51,7 @@ def calculate_file_counts(
     eligible = select_eligible_prs(prs)
     unique_files = deduplicate_file_records(files)
     file_counts = (
-        unique_files.groupby(JOIN_KEYS, as_index=False)
+        unique_files.groupby(PR_KEYS, as_index=False)
         .agg(
             spec_files=("is_spec", "sum"),
             code_files=("is_code", "sum"),
@@ -55,11 +59,11 @@ def calculate_file_counts(
         )
     )
     analysis = eligible.merge(
-        file_counts, on=JOIN_KEYS, how="left", indicator=True, validate="one_to_one"
+        file_counts, on=PR_KEYS, how="left", indicator=True, validate="one_to_one"
     )
     missing = analysis["_merge"].eq("left_only")
     if missing.any():
-        missing_keys = analysis.loc[missing, JOIN_KEYS].to_dict("records")
+        missing_keys = analysis.loc[missing, PR_KEYS].to_dict("records")
         raise ValueError(
             "Eligible PRs have no file-level records: "
             f"{missing_keys[:5]}"

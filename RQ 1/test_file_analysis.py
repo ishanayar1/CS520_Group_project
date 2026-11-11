@@ -41,6 +41,26 @@ def test_duplicate_paths_count_once():
     assert row[["spec_files", "code_files", "total_files"]].tolist() == [1, 1, 2]
 
 
+def test_same_github_pr_across_tools_is_counted_once():
+    prs = pd.concat(
+        [
+            _prs().iloc[[0]].assign(tool="tool-a"),
+            _prs().iloc[[0]].assign(tool="tool-b"),
+        ],
+        ignore_index=True,
+    )
+    files = pd.concat(
+        [
+            _files().iloc[[0]].assign(tool="tool-a"),
+            _files().iloc[[0]].assign(tool="tool-b"),
+        ],
+        ignore_index=True,
+    )
+    result = calculate_file_counts(prs, files)
+    assert len(result) == 1
+    assert result.iloc[0][["spec_files", "code_files", "total_files"]].tolist() == [1, 0, 1]
+
+
 def test_ineligible_prs_are_excluded():
     assert calculate_file_counts(_prs(), _files())["pr_number"].tolist() == [1, 2]
 
