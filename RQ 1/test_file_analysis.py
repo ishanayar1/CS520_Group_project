@@ -29,6 +29,7 @@ def _files() -> pd.DataFrame:
             "file_path": ["spec.md", "spec.md", "src/a.py", "spec.md", "spec.md"],
             "is_spec": [1, 1, 0, 1, 1],
             "is_code": [0, 0, 1, 0, 0],
+            "is_specdir": [1, 1, 0, 1, 1],
         }
     )
 
@@ -63,6 +64,29 @@ def test_same_github_pr_across_tools_is_counted_once():
 
 def test_ineligible_prs_are_excluded():
     assert calculate_file_counts(_prs(), _files())["pr_number"].tolist() == [1, 2]
+
+
+def test_code_inside_spec_directory_is_excluded():
+    files = pd.DataFrame(
+        {
+            "repo_name": ["repo"] * 3,
+            "pr_number": [1, 1, 1],
+            "file_path": ["spec.md", ".specify/tool.py", "src/app.py"],
+            "is_spec": [1, 0, 0],
+            "is_code": [0, 1, 1],
+            "is_specdir": [1, 1, 0],
+        }
+    )
+    prs = pd.DataFrame(
+        {
+            "repo_name": ["repo"],
+            "pr_number": [1],
+            "n_spec_files": [1],
+        }
+    )
+
+    row = calculate_file_counts(prs, files).iloc[0]
+    assert row[["spec_files", "code_files", "total_files"]].tolist() == [1, 1, 3]
 
 
 def test_missing_file_records_are_explicit():

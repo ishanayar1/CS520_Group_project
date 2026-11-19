@@ -7,7 +7,13 @@ import pandas as pd
 
 PR_KEYS = ["repo_name", "pr_number"]
 REQUIRED_PR_COLUMNS = [*PR_KEYS, "n_spec_files"]
-REQUIRED_FILE_COLUMNS = [*PR_KEYS, "file_path", "is_spec", "is_code"]
+REQUIRED_FILE_COLUMNS = [
+    *PR_KEYS,
+    "file_path",
+    "is_spec",
+    "is_code",
+    "is_specdir",
+]
 COUNT_COLUMNS = ["spec_files", "code_files", "total_files"]
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_DIR / "specmine-official" / "data"
@@ -26,11 +32,16 @@ def deduplicate_file_records(files: pd.DataFrame) -> pd.DataFrame:
     """Keep one row per PR/file path and preserve positive classifications."""
     _require_columns(files, REQUIRED_FILE_COLUMNS, "File records")
     records = files.copy()
-    for column in ("is_spec", "is_code"):
+    for column in ("is_spec", "is_code", "is_specdir"):
         records[column] = records[column].fillna(False).astype(bool)
-    return (
-        records.groupby([*PR_KEYS, "file_path"], as_index=False, dropna=False)
-        .agg(is_spec=("is_spec", "max"), is_code=("is_code", "max"))
+    records["is_code_outside_specdir"] = (
+        records["is_code"] & ~records["is_specdir"]
+    )
+    return records.groupby(
+        [*PR_KEYS, "file_path"], as_index=False, dropna=False
+    ).agg(
+        is_spec=("is_spec", "max"),
+        is_code_outside_specdir=("is_code_outside_specdir", "max"),
     )
 
 
@@ -54,7 +65,7 @@ def calculate_file_counts(
         unique_files.groupby(PR_KEYS, as_index=False)
         .agg(
             spec_files=("is_spec", "sum"),
-            code_files=("is_code", "sum"),
+            code_files=("is_code_outside_specdir", "sum"),
             total_files=("file_path", "nunique"),
         )
     )
@@ -127,8 +138,14 @@ def run_analysis() -> pd.DataFrame:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     descriptive_statistics(analysis).to_csv(RESULTS_DIR / "file_statistics.csv")
     analysis.to_csv(RESULTS_DIR / "pr_file_counts.csv", index=False)
-    common_file_change_patterns(analysis).to_frame().to_csv(
-        RESULTS_DIR / "file_change_patterns.csv", index_label="pattern"
+    patterns = common_file_change_patterns(analysis)
+    pattern_results = patterns.rename("count").rename_axis("pattern").reset_index()
+    total = int(pattern_results["count"].sum())
+    pattern_results["percentage"] = (
+        pattern_results["count"].mul(100).div(total)
+    )
+    pattern_results.to_csv(
+        RESULTS_DIR / "file_change_patterns.csv", index=False
     )
     summary = distribution_summary(analysis)
     summary["pearson_correlation"] = float(
@@ -137,6 +154,9 @@ def run_analysis() -> pd.DataFrame:
     pd.Series(summary, name="value").to_frame().to_csv(
         RESULTS_DIR / "distribution_summary.csv", index_label="metric"
     )
+    print("===== RQ1 FILE-LEVEL RESULTS =====")
+    for row in pattern_results.itertuples(index=False):
+        print(f"{row.pattern}: {row.count} ({row.percentage:.2f}%)")
     return analysis
 
 
