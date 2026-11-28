@@ -1,4 +1,5 @@
 
+import argparse
 from pathlib import Path
 
 import pandas as pd
@@ -10,8 +11,8 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results"
 PR_KEYS = ["repo_name", "pr_number"]
 
 
-def analyze_prs():
-    prs = pd.read_parquet(DATA_DIR / "pull_requests.parquet")
+def analyze_prs(data_dir=DATA_DIR, results_dir=RESULTS_DIR):
+    prs = pd.read_parquet(data_dir / "pull_requests.parquet")
 
     eligible = prs[prs["n_spec_files"] > 0].copy()
 
@@ -68,15 +69,15 @@ def analyze_prs():
         },
     ])
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    results_dir.mkdir(parents=True, exist_ok=True)
 
     unique_prs.to_csv(
-        RESULTS_DIR / "classified_prs.csv",
+        results_dir / "classified_prs.csv",
         index=False,
     )
 
     summary.to_csv(
-        RESULTS_DIR / "summary_statistics.csv",
+        results_dir / "summary_statistics.csv",
         index=False,
     )
 
@@ -89,8 +90,23 @@ def analyze_prs():
     print(summary.to_string(index=False, float_format="%.2f"))
 
     print("\nResults saved to:")
-    print(RESULTS_DIR)
+    print(results_dir)
 
 
 if __name__ == "__main__":
-    analyze_prs()
+    parser = argparse.ArgumentParser(
+        description="Classify specification-changing PRs."
+    )
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=DATA_DIR,
+    )
+    parser.add_argument(
+        "--results-dir",
+        type=Path,
+        default=RESULTS_DIR,
+    )
+    args = parser.parse_args()
+
+    analyze_prs(args.data_dir, args.results_dir)
