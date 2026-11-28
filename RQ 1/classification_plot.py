@@ -1,4 +1,5 @@
 
+import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -6,15 +7,15 @@ import pandas as pd
 
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
-FIGURES_DIR = RESULTS_DIR / "figures"
 
 
-def main():
+def main(results_dir=RESULTS_DIR, dataset_label="Curated"):
+    figures_dir = results_dir / "figures"
     summary = pd.read_csv(
-        RESULTS_DIR / "summary_statistics.csv"
+        results_dir / "summary_statistics.csv"
     )
 
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    figures_dir.mkdir(parents=True, exist_ok=True)
 
     fig, ax = plt.subplots(figsize=(8, 5))
 
@@ -58,7 +59,7 @@ def main():
     fig.text(
         0.5,
         0.02,
-        "Curated SpecMine dataset | Unique PRs | Any-tool classification",
+        f"{dataset_label} SpecMine dataset | Unique PRs | Any-tool classification",
         ha="center",
         fontsize=9,
         color="gray",
@@ -66,7 +67,7 @@ def main():
 
     fig.tight_layout(rect=[0, 0.05, 1, 1])
 
-    output = FIGURES_DIR / "classification_chart.png"
+    output = figures_dir / "classification_chart.png"
     fig.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -74,4 +75,18 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(
+        description="Generate PR classification chart."
+    )
+    parser.add_argument(
+        "--results-dir",
+        type=Path,
+        default=RESULTS_DIR,
+    )
+    parser.add_argument(
+        "--dataset-label",
+        default="Curated",
+    )
+    args = parser.parse_args()
+
+    main(args.results_dir, args.dataset_label)
