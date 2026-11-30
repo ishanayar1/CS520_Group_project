@@ -6,6 +6,7 @@ from file_analysis import (
     common_file_change_patterns,
     deduplicate_file_records,
     distribution_summary,
+    run_analysis,
 )
 
 
@@ -104,3 +105,21 @@ def test_patterns_and_outliers_are_reported():
     summary = distribution_summary(analysis)
     assert summary["outlier_count"] == 1
     assert summary["median"] == 2.5
+
+
+def test_run_analysis_writes_to_requested_results_directory(tmp_path):
+    data_dir = tmp_path / "data"
+    results_dir = tmp_path / "results"
+    data_dir.mkdir()
+    _prs().to_parquet(data_dir / "pull_requests.parquet", index=False)
+    _files().to_parquet(data_dir / "pr_files.parquet", index=False)
+
+    analysis = run_analysis(data_dir, results_dir)
+
+    assert len(analysis) == 2
+    assert {
+        "distribution_summary.csv",
+        "file_change_patterns.csv",
+        "file_statistics.csv",
+        "pr_file_counts.csv",
+    }.issubset({path.name for path in results_dir.iterdir()})
