@@ -8,6 +8,7 @@ from file_analysis import (
     distribution_summary,
     run_analysis,
 )
+from statistical_analysis import run_sensitivity_analysis
 
 
 def _prs() -> pd.DataFrame:
@@ -123,3 +124,45 @@ def test_run_analysis_writes_to_requested_results_directory(tmp_path):
         "file_statistics.csv",
         "pr_file_counts.csv",
     }.issubset({path.name for path in results_dir.iterdir()})
+
+
+def test_sensitivity_analysis_writes_curated_and_full_cohorts(tmp_path):
+    prs = pd.DataFrame({
+        "repo_name": [f"repo-{i % 4}" for i in range(48)],
+        "pr_number": list(range(48)),
+        "n_spec_files": [i % 12 + 1 for i in range(48)],
+        "touches_code": [int(i % 5 in (0, 1, 3)) for i in range(48)],
+    })
+    counts = pd.DataFrame({
+        "repo_name": prs["repo_name"],
+        "pr_number": prs["pr_number"],
+        "n_spec_files": prs["n_spec_files"],
+        "spec_files": prs["n_spec_files"],
+        "code_files": [int(value) for value in prs["touches_code"]],
+        "total_files": prs["n_spec_files"] + prs["touches_code"],
+    })
+    curated = counts.iloc[:36].copy()
+    full_results_dir = tmp_path / "results_full"
+
+    run_sensitivity_analysis(
+        curated,
+        prs.iloc[:36],
+        tmp_path / "results",
+        full_analysis=counts,
+        full_prs=prs,
+        full_results_dir=full_results_dir,
+    )
+
+    curated_models = pd.read_csv(tmp_path / "results/logistic_regression.csv")
+    full_models = pd.read_csv(full_results_dir / "logistic_regression.csv")
+    rate_table = pd.read_csv(full_results_dir / "spec_count_sensitivity.csv")
+    assert len(curated_models) == 5
+    assert set(full_models["dataset"]) == {"Curated", "Additional PRs", "Full"}
+    assert len(full_models) == 15
+    assert {"dataset", "spec_file_bin", "spec_plus_code_pct"}.issubset(
+        rate_table.columns
+    )
+    assert set(curated_models["standard_errors"]) == {
+        "nonrobust",
+        "cluster",
+    }

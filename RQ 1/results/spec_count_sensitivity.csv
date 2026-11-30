@@ -1,0 +1,5 @@
+dataset,spec_file_bin,n_prs,spec_plus_code,spec_only,spec_plus_code_pct
+Curated,1-2,3726,2959,767,79.41492216854536
+Curated,3-5,755,635,120,84.10596026490066
+Curated,6-10,464,374,90,80.60344827586206
+Curated,11+,373,310,63,83.10991957104558

@@ -193,10 +193,26 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     from visualize import create_visualizations
+    from statistical_analysis import run_sensitivity_analysis
 
     existing_analysis = run_analysis(args.data_dir, args.results_dir)
     create_visualizations(existing_analysis, args.results_dir)
 
+    full_analysis = None
+    full_prs = None
     if args.full_data_dir is not None:
         full_analysis = run_analysis(args.full_data_dir, FULL_RESULTS_DIR)
         create_visualizations(full_analysis, FULL_RESULTS_DIR)
+        full_prs = pd.read_parquet(
+            args.full_data_dir / "pull_requests.parquet"
+        )
+
+    existing_prs = pd.read_parquet(args.data_dir / "pull_requests.parquet")
+    run_sensitivity_analysis(
+        existing_analysis,
+        existing_prs,
+        args.results_dir,
+        full_analysis=full_analysis,
+        full_prs=full_prs,
+        full_results_dir=FULL_RESULTS_DIR if full_analysis is not None else None,
+    )
