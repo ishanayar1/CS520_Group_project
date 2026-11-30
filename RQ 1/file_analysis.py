@@ -1,5 +1,6 @@
 """File-level analysis for RQ1."""
 
+import argparse
 from pathlib import Path
 from typing import Sequence
 
@@ -18,6 +19,7 @@ COUNT_COLUMNS = ["spec_files", "code_files", "total_files"]
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_DIR / "specmine-official" / "data"
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
+FULL_RESULTS_DIR = Path(__file__).resolve().parent / "results_full"
 
 
 def _require_columns(
@@ -130,14 +132,17 @@ def distribution_summary(
     }
 
 
-def run_analysis() -> pd.DataFrame:
+def run_analysis(
+    data_dir: Path = DATA_DIR,
+    results_dir: Path = RESULTS_DIR,
+) -> pd.DataFrame:
     """Run the file-level analysis and write all tabular outputs."""
-    prs = pd.read_parquet(DATA_DIR / "pull_requests.parquet")
-    files = pd.read_parquet(DATA_DIR / "pr_files.parquet")
+    prs = pd.read_parquet(data_dir / "pull_requests.parquet")
+    files = pd.read_parquet(data_dir / "pr_files.parquet")
     analysis = calculate_file_counts(prs, files)
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    descriptive_statistics(analysis).to_csv(RESULTS_DIR / "file_statistics.csv")
-    analysis.to_csv(RESULTS_DIR / "pr_file_counts.csv", index=False)
+    results_dir.mkdir(parents=True, exist_ok=True)
+    descriptive_statistics(analysis).to_csv(results_dir / "file_statistics.csv")
+    analysis.to_csv(results_dir / "pr_file_counts.csv", index=False)
     patterns = common_file_change_patterns(analysis)
     pattern_results = patterns.rename("count").rename_axis("pattern").reset_index()
     total = int(pattern_results["count"].sum())
@@ -145,14 +150,14 @@ def run_analysis() -> pd.DataFrame:
         pattern_results["count"].mul(100).div(total)
     )
     pattern_results.to_csv(
-        RESULTS_DIR / "file_change_patterns.csv", index=False
+        results_dir / "file_change_patterns.csv", index=False
     )
     summary = distribution_summary(analysis)
     summary["pearson_correlation"] = float(
         analysis["spec_files"].corr(analysis["code_files"])
     )
     pd.Series(summary, name="value").to_frame().to_csv(
-        RESULTS_DIR / "distribution_summary.csv", index_label="metric"
+        results_dir / "distribution_summary.csv", index_label="metric"
     )
     print("===== RQ1 FILE-LEVEL RESULTS =====")
     for row in pattern_results.itertuples(index=False):
@@ -161,6 +166,37 @@ def run_analysis() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Run file-level specification and code co-change analysis."
+    )
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=DATA_DIR,
+        help="Directory containing pull_requests.parquet and pr_files.parquet.",
+    )
+    parser.add_argument(
+        "--results-dir",
+        type=Path,
+        default=RESULTS_DIR,
+        help="Directory where the existing-dataset results will be saved.",
+    )
+    parser.add_argument(
+        "--full-data-dir",
+        type=Path,
+        help=(
+            "Optional full-dataset directory containing pull_requests.parquet "
+            "and pr_files.parquet. When provided, also writes to "
+            "results_full/."
+        ),
+    )
+    args = parser.parse_args()
+
     from visualize import create_visualizations
 
-    create_visualizations(run_analysis())
+    existing_analysis = run_analysis(args.data_dir, args.results_dir)
+    create_visualizations(existing_analysis, args.results_dir)
+
+    if args.full_data_dir is not None:
+        full_analysis = run_analysis(args.full_data_dir, FULL_RESULTS_DIR)
+        create_visualizations(full_analysis, FULL_RESULTS_DIR)
