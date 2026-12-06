@@ -1,0 +1,3 @@
+classification,support,true_positive,false_positive,false_negative,precision,recall,f1
+Spec + Code,47,47,0,0,1.0,1.0,1.0
+Spec Only,48,48,0,0,1.0,1.0,1.0

@@ -1,0 +1,9 @@
+metric,numerator,denominator,percentage
+Eligible classification accuracy,95.0,95.0,100.0
+End-to-end agreement,95.0,99.0,95.95959595959596
+Eligibility error rate among determinate,4.0,99.0,4.040404040404041
+Validation coverage,99.0,100.0,99.0
+Unresolved proportion,1.0,100.0,1.0
+Eligibility error proportion,4.0,100.0,4.0
+Unresolved assumed incorrect,95.0,100.0,95.0
+Unresolved assumed correct,96.0,100.0,96.0
