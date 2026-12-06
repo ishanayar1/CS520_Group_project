@@ -1,0 +1,21 @@
+tool,total_prs,total_repositories,analysis_status,estimator,estimate_pct,ci95_lower_pct,ci95_upper_pct,ci_width_pp,bootstrap_iterations,seed
+openspec,3520,137,Primary,PR-weighted,82.98295454545455,73.05697667244523,89.74753508736315,16.690558414917916,10000,42.0
+openspec,3520,137,Primary,Repository-weighted,85.10993994732728,81.085812107992,88.61282838649622,7.52701627850422,10000,42.0
+speckit,1481,81,Primary,PR-weighted,79.33828494260635,70.67071746856337,86.31673451628845,15.646017047725081,10000,42.0
+speckit,1481,81,Primary,Repository-weighted,79.46810626441892,72.9193518103768,85.59711704192038,12.677765231543589,10000,42.0
+claude_code,67,8,Insufficient repositories,PR-weighted,74.6268656716418,,,,0,
+claude_code,67,8,Insufficient repositories,Repository-weighted,68.3880308880309,,,,0,
+conductor,49,4,Insufficient repositories,PR-weighted,73.46938775510205,,,,0,
+conductor,49,4,Insufficient repositories,Repository-weighted,80.88235294117648,,,,0,
+agent_os,4,2,Insufficient repositories,PR-weighted,75.0,,,,0,
+agent_os,4,2,Insufficient repositories,Repository-weighted,50.0,,,,0,
+codex,15,2,Insufficient repositories,PR-weighted,100.0,,,,0,
+codex,15,2,Insufficient repositories,Repository-weighted,100.0,,,,0,
+trae,3,2,Insufficient repositories,PR-weighted,100.0,,,,0,
+trae,3,2,Insufficient repositories,Repository-weighted,100.0,,,,0,
+cursor,2,1,Insufficient repositories,PR-weighted,100.0,,,,0,
+cursor,2,1,Insufficient repositories,Repository-weighted,100.0,,,,0,
+moai,187,1,Insufficient repositories,PR-weighted,43.850267379679146,,,,0,
+moai,187,1,Insufficient repositories,Repository-weighted,43.85026737967914,,,,0,
+opencode,3,1,Insufficient repositories,PR-weighted,100.0,,,,0,
+opencode,3,1,Insufficient repositories,Repository-weighted,100.0,,,,0,
