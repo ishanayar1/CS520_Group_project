@@ -1,0 +1,2 @@
+known_refs,completed_rate,incomplete_rate,pooled_gap_pp,repos_with_both,completed_higher,equal,incomplete_higher,median_repo_gap_pp,wilcoxon_p,boot_ci_lo,boot_ci_hi,top_repo_share,top5_share,gap_excl_top_repo_pp
+29292,92.11653466946824,81.77816901408451,10.338365655383726,99,49,10,40,0.0,0.01764570850738417,5.768676827228588,14.271405479416945,0.18790113341526696,0.4320975010241704,8.595900317757597
