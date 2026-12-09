@@ -1,0 +1,8 @@
+group,n,exact,exact_pct,ci_low,ci_high
+all label=1,141,73,51.8,43.6,59.9
+completed tasks,89,43,48.3,38.2,58.5
+incomplete tasks,52,30,57.7,44.2,70.1
+bare filename,49,2,4.1,1.1,13.7
+path with directories,92,71,77.2,67.6,84.6
+has resolved_path (all plans),124,73,58.9,50.1,67.1
+no resolved_path (all plans),109,0,0.0,0.0,3.4
