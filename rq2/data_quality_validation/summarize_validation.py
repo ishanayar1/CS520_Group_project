@@ -1,10 +1,3 @@
-"""
-Pool all historical-validation CSVs (results/historical_validation*.csv) and report:
-  1. Agreement with SpecMine labels (strict / lenient)
-  2. For label=1 refs: share with an EXACT path match, by task status, path kind, resolved_path
-Run from rq2/data_quality_validation:   python summarize_validation.py
-Writes results/validation_pooled_summary.csv
-"""
 import math
 from pathlib import Path
 import pandas as pd
@@ -38,7 +31,10 @@ lo, hi = wilson(int(z.lenient.sum()), len(z))
 print(f"error rate 95% Wilson CI: {lo:.1f}% - {hi:.1f}%")
 
 print("\n=== 2. SpecMine label 1 ('exists'): how often is it an EXACT path? ===")
-one = chk[chk.specmine_label == 1]
+one_all = chk[chk.specmine_label == 1]
+# "missing_resolved" is a targeted sample (only refs WITHOUT resolved_path), so it is
+# excluded from overall / task-status / path-kind shares and used only for the resolved_path comparison.
+one = one_all[~one_all.source.str.contains("missing_resolved")]
 rows = []
 def report(name, g):
     k, n = int(g.strict.sum()), len(g)
@@ -50,8 +46,8 @@ report("completed tasks", one[one.task_done == 1])
 report("incomplete tasks", one[one.task_done == 0])
 report("bare filename", one[one.bare_filename])
 report("path with directories", one[~one.bare_filename])
-report("has resolved_path", one[one.has_resolved_path])
-report("no resolved_path", one[~one.has_resolved_path])
+report("has resolved_path (all plans)", one_all[one_all.has_resolved_path])
+report("no resolved_path (all plans)", one_all[~one_all.has_resolved_path])
 out = pd.DataFrame(rows)
 print(out.to_string(index=False))
 
@@ -63,10 +59,10 @@ def fisher(a, b, label):
 
 fisher(one[one.task_done == 1], one[one.task_done == 0], "completed vs incomplete")
 fisher(one[one.bare_filename], one[~one.bare_filename], "bare filename vs with directories")
-fisher(one[one.has_resolved_path], one[~one.has_resolved_path], "has vs no resolved_path")
+fisher(one_all[one_all.has_resolved_path], one_all[~one_all.has_resolved_path], "has vs no resolved_path")
 
 print("\n=== 3. Result breakdown for label=1 ===")
-print(one.result.value_counts().to_string())
+print(one_all.result.value_counts().to_string())
 print(f"\nRepositories in checked sample: {chk.repo_name.nunique()}; "
       f"max refs from one repo: {chk.repo_name.value_counts().iloc[0]}")
 print("NOTE: the sample is stratified, not random. Report these as sample percentages,")

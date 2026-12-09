@@ -1,0 +1,5 @@
+definition,specmine_label,n,agreement_pct
+strict,1,95,50.5
+strict,all,95,50.5
+lenient,1,95,97.9
+lenient,all,95,97.9
