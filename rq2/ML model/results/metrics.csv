@@ -1,0 +1,4 @@
+run,missing_precision,missing_recall,average_precision,predicted_missing,missing_caught,total_missing
+Always present,,0.00000000,0.09487232,0,0,2779
+Task status only,0.18221831,0.29794890,0.11956283,4544,828,2779
+Task status + path features,0.21161496,0.57430730,0.29448787,7542,1596,2779
