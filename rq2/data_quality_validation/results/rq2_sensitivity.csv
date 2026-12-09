@@ -1,0 +1,7 @@
+scenario,task_done,task_status,total_references,existing_references,existence_rate
+Exclude Missing,0,Incomplete,4544,3716,81.77816901408451
+Exclude Missing,1,Completed,24748,22797,92.11653466946824
+Missing as Absent,0,Incomplete,5125,3716,72.50731707317073
+Missing as Absent,1,Completed,25310,22797,90.07111813512446
+Missing as Present,0,Incomplete,5125,4297,83.84390243902439
+Missing as Present,1,Completed,25310,23359,92.29158435401027
