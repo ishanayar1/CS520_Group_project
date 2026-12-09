@@ -1,0 +1,5 @@
+evaluation,test_repositories,run,missing_precision,missing_recall,missing_f1,average_precision,balanced_accuracy,predicted_missing,missing_caught,total_missing,tp,fp,fn,tn,evaluation_rows,missing_prevalence
+Pooled out-of-fold,133,Always present,,0.00000000,0.00000000,0.09487232,0.50000000,0,0,2779,0,0,2779,26513,29292,0.09487232
+Pooled out-of-fold,133,Logistic regression (task status only),0.18221831,0.29794890,0.22613683,0.11956283,0.57889562,4544,828,2779,828,3716,1951,22797,29292,0.09487232
+Pooled out-of-fold,133,Logistic regression (full),0.21161496,0.57430730,0.30927236,0.29448787,0.67501998,7542,1596,2779,1596,5946,1183,20567,29292,0.09487232
+Pooled out-of-fold,133,Random Forest (full),0.17566964,0.56639079,0.26816594,0.26923627,0.64390523,8960,1574,2779,1574,7386,1205,19127,29292,0.09487232
