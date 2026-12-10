@@ -1,0 +1,14 @@
+﻿id,repo_name,code_path,task_done,n_matches,category,verification,evidence
+91441,deepcausality-rs/deep_causality,lib.rs,1,129,missing_prefix,verified,Heading names crate deep_causality_num; tree has deep_causality_num/src/lib.rs
+109556,elastic/terraform-provider-elasticstack,schema.go,1,89,missing_prefix,verified,Task 1.1 gives full dir internal/elasticsearch/security/rolemapping/; schema.go exists there
+108318,elastic/esdiag,data.rs,1,23,missing_prefix,verified,"Task 2.2 ""indices_stats/processor.rs and data.rs"" -> indices_stats/data.rs"
+252451,Soju06/codex-lb,service.py,1,9,cannot_determine,n/a,Document gives no directory; 8 of 9 candidate folders also contain repository.py
+336018,zhuanggenhua/BoardGame,Board.tsx,1,5,cannot_determine,n/a,Section is about DiceThrone but 3 candidate paths contain dicethrone
+210206,opencue/gitguardex,../../templates/scripts/openspec/init-change-workspace.sh,1,3,relative_path,verified,"Task 2.9: symlink target relative to scripts/openspec/, not to repo root"
+69805,clay-good/OpenLore,public-surface.test.ts,1,2,cannot_determine,n/a,"Two plausible files (analyzer and mcp-handlers); doc says ""both pure + handler"""
+42140,BlackBeltTechnology/pi-agent-dashboard,openspec-poller.test.ts,1,2,missing_prefix,inferred,"Convention: tests in packages/shared/src/__tests__/; doc says ""any existing""; second candidate in extension package"
+91451,deepcausality-rs/deep_causality,tests/algebra/mod.rs,1,2,missing_prefix,verified,Section heading names crate deep_causality_haft; both haft and num have tests/algebra/mod.rs
+377361,langoai/lango,middleware_test.go,1,2,missing_prefix,verified,Task 3.1 names internal/gateway/middleware.go; tree has internal/gateway/middleware_test.go (other candidate: internal/toolchain/)
+258477,strelov1/freehire,swipe.go/facets.go,1,2,parser_artifact,verified,"Two file names joined by slash; literal path does not exist; swipe.go unique, facets.go has 2 candidates"
+98481,dotnetfactory/fluid-calendar,route.ts,0,59,missing_prefix,verified,"Task 2.2 lists test/route.ts, auth/route.ts, available/route.ts and the add-selected-calendar route.ts under src/app/api/calendar/caldav/; also task_done=0 although bullet is [x] (path on continuation line)"
+270543,TencentBlueKing/bk-lite,utils.py,0,16,missing_prefix,verified,"Task 1.2 creates server/apps/opspilot/metis/llm/tools/mysql/; heading ""3. utils.py"" is in that directory; also task_done=0 because path is in a heading"

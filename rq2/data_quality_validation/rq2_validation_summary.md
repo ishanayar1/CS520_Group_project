@@ -80,7 +80,35 @@ Of the 300 references, 19 could not be fetched (about 6%, mainly deleted reposit
 
 SpecMine's "absent" labels held up in our sample, but "exists" often means that a file with the same name, or the same path ending, exists somewhere in the repository, not that the referenced path exists as written. A missing `resolved_path` marks such non-exact matches. Because bare file names make up about 36.6% of references, the 10.34 pp difference between completed and incomplete tasks was measured under this looser definition. In our sample the exact-match share does not differ significantly by task status, so we cannot say whether the gap would shrink, persist or reverse under a strict definition.
 
-## 8. Limitations and Remaining Work
+### Manual review of ambiguous matches
+
+Among the 160 non-exact "exists" references, 60 (37.5%) had several candidate files (up to 129), while 100 (62.5%) had a single candidate. Path-suffix matches were mostly unambiguous (56 of 64 had one candidate); bare file names much less so (41 of 85). To see what these ambiguous labels mean in practice, we reviewed 13 of the 40 most ambiguous cases (every third row, first reading the surrounding text of the OpenSpec `tasks.md`, then checking the repository tree at the anchor commit). The review is by one person and each case was judged from the document text, so it is a small illustration, not a measurement. The 40 candidate cases are listed in `results/nonexact_cases_for_review_links.csv` (the `your_category` column in that file is left blank); the 13 reviewed cases, with their categories, verification status and evidence, are in `results/manual_review_13.csv`.
+
+| Category | Cases | Meaning |
+|---|---|---|
+| `missing_prefix` | 8 (7 verified in the tree, 1 inferred from a naming convention) | The document gives enough context (a heading naming a crate, a full path on another line) to tell which file is meant; only the directory is missing from the written path. |
+| `cannot_determine` | 3 | Several candidate files remain plausible, even after reading the document. |
+| `relative_path` | 1 | The path is relative to the file that contains it (`../../templates/...`), not to the repository root. |
+| `parser_artifact` | 1 | Two file names joined by a slash (`swipe.go/facets.go`); the literal path does not exist, so the "exists" label is a false positive. |
+
+In most reviewed cases, then, "exists" was a defensible label: a person can tell which file is meant. SpecMine's matching rule cannot, because it only sees the file name. The cases where even a person cannot decide (3 of 13) and the one false positive are the real reliability problem.
+
+## 8. Where References Appear and What `task_done` Means
+
+SpecMine's `task_done` appears to depend on the line a path is written on. We classified each reference by the first line of `tasks.md` that contains it in backticks (`check_task_done_continuation.py`, `check_task_done_location.py`; this uses the file content stored in the dataset, which is the latest version of each file and only approximates the anchor version).
+
+- For references on the first line of a checked bullet (`- [x]`), `task_done = 1` in 100% of cases (23,615 of 23,615). For references on a wrapped continuation line of a checked bullet, it is 1 in only 6.4% (83 of 1,287), across 51 repositories.
+- Of the 4,544 references with `task_done = 0` and a known label, only 1,534 (about one third) are written on a checkbox line. The rest are on continuation lines (684), plain list items (1,000), prose (485), section headings (181), or could not be located (660).
+
+| Definition of task status | Completed | Incomplete | Gap |
+|---|---|---|---|
+| SpecMine `task_done` | 92.12% (n = 24,748) | 81.78% (n = 4,544) | 10.34 pp |
+| Status of the whole bullet (continuation lines corrected) | 91.91% | 80.14% | 11.76 pp |
+| Only references written on a checkbox line | 92.39% (n = 23,095) | 72.69% (n = 1,534) | 19.71 pp |
+
+The direction is stable (completed higher) but the size of the gap depends on how task status is defined, because SpecMine's "incomplete" group contains many references that are not in an unchecked task. SpecMine may have chosen a line-based definition on purpose; we describe the pattern and do not call it an error. The results are exploratory, use simple line rules, and have not been validated by hand.
+
+## 9. Limitations and Remaining Work
 
 - The validation samples are stratified and not random, so the percentages describe the samples and must not be read as SpecMine's overall accuracy. Fully checking all 435,401 references in the full release was not done.
 - References in the same repository are not independent (74 repositories in the checked sample, up to 15 references from one repository), so confidence intervals and p-values are approximate and exploratory.
@@ -89,4 +117,6 @@ SpecMine's "absent" labels held up in our sample, but "exists" often means that 
 - The analysis uses the GitHub-mirror sample (30,435 references, 135 repositories), not the full 435,401 references.
 - The reasons for missing anchor commits, missing `resolved_path` values and unknown labels remain unconfirmed.
 - "Archived" status was inferred from the artifact path.
-- Future work includes a manual categorization of references that were not found, examining the dataset-generation methodology, re-running the validation on the full release, and coordinating missing-value handling with any predictive analysis.
+- The manual review covers 13 cases judged by one person; it illustrates the kinds of ambiguity and is not a measurement.
+- The `task_done` analysis in Section 8 uses stored file content that may differ from the anchor version and simple line rules.
+- Future work includes a larger manual review with a second reviewer, examining the dataset-generation methodology, re-running the validation on the full release, and coordinating missing-value handling with any predictive analysis.
