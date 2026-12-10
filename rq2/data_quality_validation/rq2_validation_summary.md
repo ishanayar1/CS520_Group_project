@@ -82,7 +82,7 @@ SpecMine's "absent" labels held up in our sample, but "exists" often means that 
 
 ### Manual review of ambiguous matches
 
-Among the 160 non-exact "exists" references, 60 (37.5%) had several candidate files (up to 129), while 100 (62.5%) had a single candidate. Path-suffix matches were mostly unambiguous (56 of 64 had one candidate); bare file names much less so (41 of 85). To see what these ambiguous labels mean in practice, we reviewed 13 of the 40 most ambiguous cases (every third row, first reading the surrounding text of the OpenSpec `tasks.md`, then checking the repository tree at the anchor commit). The review is by one person and each case was judged from the document text, so it is a small illustration, not a measurement.
+Among the 160 non-exact "exists" references, 60 (37.5%) had several candidate files (up to 129), while 100 (62.5%) had a single candidate. Path-suffix matches were mostly unambiguous (56 of 64 had one candidate); bare file names much less so (41 of 85). To see what these ambiguous labels mean in practice, we reviewed 13 of the 40 most ambiguous cases (every third row, first reading the surrounding text of the OpenSpec `tasks.md`, then checking the repository tree at the anchor commit). The review is by one person and each case was judged from the document text, so it is a small illustration, not a measurement. The 40 candidate cases are listed in `results/nonexact_cases_for_review_links.csv` (the `your_category` column in that file is left blank); the 13 reviewed cases, with their categories, verification status and evidence, are in `results/manual_review_13.csv`.
 
 | Category | Cases | Meaning |
 |---|---|---|
