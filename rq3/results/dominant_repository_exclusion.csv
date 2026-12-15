@@ -1,0 +1,51 @@
+tool,scenario,requested_exclusions,excluded_repositories,repositories,total_prs,spec_code_prs,spec_only_prs,pr_weighted_rate_pct,repo_weighted_rate_pct,removed_repositories,removed_prs,retained_repository_pct,retained_pr_pct,baseline_pr_weighted_pct,baseline_repo_weighted_pct,pr_weighted_change_pp,repo_weighted_change_pp,status
+agent_os,Baseline,0,,2,4,3,1,75.0,50.0,0,0,100.0,100.0,75.0,50.0,0.0,0.0,Available
+agent_os,Largest 1,1,nanorepublica/django-deadcode,1,1,0,1,0.0,0.0,1,3,50.0,25.0,75.0,50.0,-75.0,-50.0,Available
+agent_os,Largest 3,3,nanorepublica/django-deadcode; nanorepublica/django-prodserver,0,0,0,0,,,2,4,0.0,0.0,75.0,50.0,,,No repositories remaining
+agent_os,Largest 5,5,nanorepublica/django-deadcode; nanorepublica/django-prodserver,0,0,0,0,,,2,4,0.0,0.0,75.0,50.0,,,No repositories remaining
+agent_os,Largest 10%,1,nanorepublica/django-deadcode,1,1,0,1,0.0,0.0,1,3,50.0,25.0,75.0,50.0,-75.0,-50.0,Available
+claude_code,Baseline,0,,8,67,50,17,74.6268656716418,68.3880308880309,0,0,100.0,100.0,74.6268656716418,68.3880308880309,0.0,0.0,Available
+claude_code,Largest 1,1,gaia-react/gaia,7,30,22,8,73.33333333333333,67.34693877551021,1,37,87.5,44.776119402985074,74.6268656716418,68.3880308880309,-1.2935323383084665,-1.041092112520687,Available
+claude_code,Largest 3,3,gaia-react/gaia; rjmurillo/ai-agents; lininn/openflow,5,6,4,2,66.66666666666667,60.0,3,61,62.5,8.955223880597014,74.6268656716418,68.3880308880309,-7.960199004975124,-8.388030888030897,Available
+claude_code,Largest 5,5,gaia-react/gaia; rjmurillo/ai-agents; lininn/openflow; basicmachines-co/basic-memory; nodatime/nodatime,3,3,2,1,66.66666666666667,66.66666666666667,5,64,37.5,4.477611940298507,74.6268656716418,68.3880308880309,-7.960199004975124,-1.721364221364226,Available
+claude_code,Largest 10%,1,gaia-react/gaia,7,30,22,8,73.33333333333333,67.34693877551021,1,37,87.5,44.776119402985074,74.6268656716418,68.3880308880309,-1.2935323383084665,-1.041092112520687,Available
+codex,Baseline,0,,2,15,15,0,100.0,100.0,0,0,100.0,100.0,100.0,100.0,0.0,0.0,Available
+codex,Largest 1,1,zzispp/Hook,1,4,4,0,100.0,100.0,1,11,50.0,26.666666666666668,100.0,100.0,0.0,0.0,Available
+codex,Largest 3,3,zzispp/Hook; lininn/openflow,0,0,0,0,,,2,15,0.0,0.0,100.0,100.0,,,No repositories remaining
+codex,Largest 5,5,zzispp/Hook; lininn/openflow,0,0,0,0,,,2,15,0.0,0.0,100.0,100.0,,,No repositories remaining
+codex,Largest 10%,1,zzispp/Hook,1,4,4,0,100.0,100.0,1,11,50.0,26.666666666666668,100.0,100.0,0.0,0.0,Available
+conductor,Baseline,0,,4,49,36,13,73.46938775510205,80.88235294117646,0,0,100.0,100.0,73.46938775510205,80.88235294117646,0.0,0.0,Available
+conductor,Largest 1,1,flutter/cocoon,3,32,20,12,62.5,76.47058823529412,1,17,75.0,65.3061224489796,73.46938775510205,80.88235294117646,-10.969387755102048,-4.411764705882348,Available
+conductor,Largest 3,3,flutter/cocoon; rbarcante/claude-conductor; updevru/finam-terminal,1,6,6,0,100.0,100.0,3,43,25.0,12.244897959183673,73.46938775510205,80.88235294117646,26.530612244897952,19.117647058823536,Available
+conductor,Largest 5,5,flutter/cocoon; rbarcante/claude-conductor; updevru/finam-terminal; derailed-dash/rickbot-adk,0,0,0,0,,,4,49,0.0,0.0,73.46938775510205,80.88235294117646,,,No repositories remaining
+conductor,Largest 10%,1,flutter/cocoon,3,32,20,12,62.5,76.47058823529412,1,17,75.0,65.3061224489796,73.46938775510205,80.88235294117646,-10.969387755102048,-4.411764705882348,Available
+cursor,Baseline,0,,1,2,2,0,100.0,100.0,0,0,100.0,100.0,100.0,100.0,0.0,0.0,Available
+cursor,Largest 1,1,lininn/openflow,0,0,0,0,,,1,2,0.0,0.0,100.0,100.0,,,No repositories remaining
+cursor,Largest 3,3,lininn/openflow,0,0,0,0,,,1,2,0.0,0.0,100.0,100.0,,,No repositories remaining
+cursor,Largest 5,5,lininn/openflow,0,0,0,0,,,1,2,0.0,0.0,100.0,100.0,,,No repositories remaining
+cursor,Largest 10%,1,lininn/openflow,0,0,0,0,,,1,2,0.0,0.0,100.0,100.0,,,No repositories remaining
+moai,Baseline,0,,1,187,82,105,43.850267379679146,43.850267379679146,0,0,100.0,100.0,43.850267379679146,43.850267379679146,0.0,0.0,Available
+moai,Largest 1,1,modu-ai/moai-adk,0,0,0,0,,,1,187,0.0,0.0,43.850267379679146,43.850267379679146,,,No repositories remaining
+moai,Largest 3,3,modu-ai/moai-adk,0,0,0,0,,,1,187,0.0,0.0,43.850267379679146,43.850267379679146,,,No repositories remaining
+moai,Largest 5,5,modu-ai/moai-adk,0,0,0,0,,,1,187,0.0,0.0,43.850267379679146,43.850267379679146,,,No repositories remaining
+moai,Largest 10%,1,modu-ai/moai-adk,0,0,0,0,,,1,187,0.0,0.0,43.850267379679146,43.850267379679146,,,No repositories remaining
+opencode,Baseline,0,,1,3,3,0,100.0,100.0,0,0,100.0,100.0,100.0,100.0,0.0,0.0,Available
+opencode,Largest 1,1,lininn/openflow,0,0,0,0,,,1,3,0.0,0.0,100.0,100.0,,,No repositories remaining
+opencode,Largest 3,3,lininn/openflow,0,0,0,0,,,1,3,0.0,0.0,100.0,100.0,,,No repositories remaining
+opencode,Largest 5,5,lininn/openflow,0,0,0,0,,,1,3,0.0,0.0,100.0,100.0,,,No repositories remaining
+opencode,Largest 10%,1,lininn/openflow,0,0,0,0,,,1,3,0.0,0.0,100.0,100.0,,,No repositories remaining
+openspec,Baseline,0,,137,3520,2921,599,82.98295454545455,85.10993994732728,0,0,100.0,100.0,82.98295454545455,85.10993994732728,0.0,0.0,Available
+openspec,Largest 1,1,elastic/terraform-provider-elasticstack,136,3193,2629,564,82.33636078922643,85.0791554168986,1,327,99.27007299270073,90.71022727272727,82.98295454545455,85.10993994732728,-0.6465937562281141,-0.030784530428675794,Available
+openspec,Largest 3,3,elastic/terraform-provider-elasticstack; BlackBeltTechnology/pi-agent-dashboard; liqiongyu/agentpack,134,2851,2459,392,86.2504384426517,85.61109617704626,3,669,97.81021897810218,80.99431818181819,82.98295454545455,85.10993994732728,3.2674838971971525,0.5011562297189869,Available
+openspec,Largest 5,5,elastic/terraform-provider-elasticstack; BlackBeltTechnology/pi-agent-dashboard; liqiongyu/agentpack; tencentcloudstack/terraform-provider-tencentcloud; Soju06/codex-lb,132,2581,2197,384,85.12204571871368,85.43822774574896,5,939,96.35036496350365,73.32386363636364,82.98295454545455,85.10993994732728,2.139091173259132,0.3282877984216839,Available
+openspec,Largest 10%,14,elastic/terraform-provider-elasticstack; BlackBeltTechnology/pi-agent-dashboard; liqiongyu/agentpack; tencentcloudstack/terraform-provider-tencentcloud; Soju06/codex-lb; theoden8/webspace_app; kalbasit/ncps; epam/ai-dial-admin-frontend; Chorus-AIDLC/Chorus; strelov1/freehire; kniwase/WebComPy; langoai/lango; netclaw-dev/netclaw; Kulitorum/Decenza,123,1791,1551,240,86.59966499162479,85.82110767555905,14,1729,89.78102189781022,50.88068181818182,82.98295454545455,85.10993994732728,3.616710446170245,0.7111677282317714,Available
+speckit,Baseline,0,,81,1481,1175,306,79.33828494260635,79.46810626441894,0,0,100.0,100.0,79.33828494260635,79.46810626441894,0.0,0.0,Available
+speckit,Largest 1,1,alfredoperez/speckit-companion,80,1297,1015,282,78.25751734772552,79.37450107098505,1,184,98.76543209876543,87.575962187711,79.33828494260635,79.46810626441894,-1.0807675948808253,-0.09360519343388773,Available
+speckit,Largest 3,3,alfredoperez/speckit-companion; bug-ops/zeph; alkem-io/client-web,78,1138,891,247,78.29525483304042,79.39285913471886,3,343,96.29629629629629,76.83997299122214,79.33828494260635,79.46810626441894,-1.0430301095659331,-0.07524712970007386,Available
+speckit,Largest 5,5,alfredoperez/speckit-companion; bug-ops/zeph; alkem-io/client-web; smart-mcp-proxy/mcpproxy-go; davidmatousek/tachi,76,992,790,202,79.63709677419355,79.66750131046263,5,489,93.82716049382717,66.98176907494936,79.33828494260635,79.46810626441894,0.2988118315872015,0.19939504604369063,Available
+speckit,Largest 10%,9,alfredoperez/speckit-companion; bug-ops/zeph; alkem-io/client-web; smart-mcp-proxy/mcpproxy-go; davidmatousek/tachi; hugr-lab/mssql-extension; alonf/specrew; timcsy/ai-api; alkem-io/server,72,798,654,144,81.95488721804512,80.18510529362456,9,683,88.88888888888889,53.88251181634031,79.33828494260635,79.46810626441894,2.6166022754387654,0.7169990292056241,Available
+trae,Baseline,0,,2,3,3,0,100.0,100.0,0,0,100.0,100.0,100.0,100.0,0.0,0.0,Available
+trae,Largest 1,1,Doragd/Algorithm-Practice-in-Industry,1,1,1,0,100.0,100.0,1,2,50.0,33.333333333333336,100.0,100.0,0.0,0.0,Available
+trae,Largest 3,3,Doragd/Algorithm-Practice-in-Industry; talebook/talebook,0,0,0,0,,,2,3,0.0,0.0,100.0,100.0,,,No repositories remaining
+trae,Largest 5,5,Doragd/Algorithm-Practice-in-Industry; talebook/talebook,0,0,0,0,,,2,3,0.0,0.0,100.0,100.0,,,No repositories remaining
+trae,Largest 10%,1,Doragd/Algorithm-Practice-in-Industry,1,1,1,0,100.0,100.0,1,2,50.0,33.333333333333336,100.0,100.0,0.0,0.0,Available

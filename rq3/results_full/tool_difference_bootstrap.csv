@@ -1,0 +1,3 @@
+tool_1,tool_2,estimator,tool_1_repositories,tool_2_repositories,shared_repositories,union_repositories,tool_1_rate_pct,tool_2_rate_pct,difference_pp,ci95_lower_pp,ci95_upper_pp,ci_width_pp,bootstrap_std_pp,interval_contains_zero,requested_iterations,valid_iterations,seed
+openspec,speckit,PR-weighted,315,213,4,524,83.30733229329174,81.02357676825761,2.283755525034124,-8.795892460490434,11.971142937123648,20.76703539761408,5.2086447655367145,True,10000,10000,42
+openspec,speckit,Repository-weighted,315,213,4,524,85.29649240037196,85.29068829773678,0.005804102635181607,-4.912719331673159,5.059602203855298,9.972321535528458,2.565720261458692,True,10000,10000,42

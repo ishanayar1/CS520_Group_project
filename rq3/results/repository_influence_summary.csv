@@ -1,0 +1,21 @@
+tool,estimator,repositories,valid_exclusions,minimum_rate_pct,maximum_rate_pct,rate_range_pp,maximum_absolute_change_pp,most_influential_repository,influential_repository_prs,influential_repository_rate_pct,signed_change_pp,status
+agent_os,PR-weighted,2,2,0.0,100.0,100.0,75.0,nanorepublica/django-deadcode,3.0,100.0,-75.0,Available
+agent_os,Repository-weighted,2,2,0.0,100.0,100.0,50.0,nanorepublica/django-deadcode,3.0,100.0,-50.0,Available
+claude_code,PR-weighted,8,8,73.33333333333333,76.08695652173913,2.753623188405797,1.4600908500973304,rjmurillo/ai-agents,21.0,71.42857142857143,1.4600908500973304,Available
+claude_code,Repository-weighted,8,8,63.87203530060673,78.15774958632103,14.285714285714299,9.769718698290134,nodatime/nodatime,1.0,0.0,9.769718698290134,Available
+codex,PR-weighted,2,2,100.0,100.0,0.0,0.0,lininn/openflow,4.0,100.0,0.0,Available
+codex,Repository-weighted,2,2,100.0,100.0,0.0,0.0,lininn/openflow,4.0,100.0,0.0,Available
+conductor,PR-weighted,4,4,62.5,96.875,34.375,23.405612244897952,rbarcante/claude-conductor,17.0,29.41176470588235,23.405612244897952,Available
+conductor,Repository-weighted,4,4,74.50980392156863,98.03921568627452,23.529411764705884,17.156862745098053,rbarcante/claude-conductor,17.0,29.41176470588235,17.156862745098053,Available
+cursor,PR-weighted,1,0,,,,,,,,,Insufficient repositories
+cursor,Repository-weighted,1,0,,,,,,,,,Insufficient repositories
+moai,PR-weighted,1,0,,,,,,,,,Insufficient repositories
+moai,Repository-weighted,1,0,,,,,,,,,Insufficient repositories
+opencode,PR-weighted,1,0,,,,,,,,,Insufficient repositories
+opencode,Repository-weighted,1,0,,,,,,,,,Insufficient repositories
+openspec,PR-weighted,137,137,82.32860520094563,87.01492537313433,4.686320172188701,4.031970827679785,liqiongyu/agentpack,170.0,3.5294117647058822,4.031970827679785,Available
+openspec,Repository-weighted,137,137,85.00045421164586,85.73574832929292,0.735294117647058,0.6258083819656406,RediSearch/RediSearch,1.0,0.0,0.6258083819656406,Available
+speckit,PR-weighted,81,81,78.2051282051282,81.98324022346368,3.7781120183354773,2.6449552808573316,alonf/specrew,49.0,2.0408163265306123,2.6449552808573316,Available
+speckit,Repository-weighted,81,81,79.21145759272417,80.46145759272417,1.25,0.9933513283052378,kiaquila/unicorn-hub,11.0,0.0,0.9933513283052378,Available
+trae,PR-weighted,2,2,100.0,100.0,0.0,0.0,Doragd/Algorithm-Practice-in-Industry,2.0,100.0,0.0,Available
+trae,Repository-weighted,2,2,100.0,100.0,0.0,0.0,Doragd/Algorithm-Practice-in-Industry,2.0,100.0,0.0,Available
