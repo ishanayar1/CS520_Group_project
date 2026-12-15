@@ -1,0 +1,21 @@
+tool,estimator,repositories,valid_exclusions,minimum_rate_pct,maximum_rate_pct,rate_range_pp,maximum_absolute_change_pp,most_influential_repository,influential_repository_prs,influential_repository_rate_pct,signed_change_pp,status
+agent_os,PR-weighted,4,4,75.0,100.0,25.0,14.285714285714292,nanorepublica/django-prodserver,1.0,0.0,14.285714285714292,Available
+agent_os,Repository-weighted,4,4,66.66666666666667,100.0,33.33333333333333,25.0,nanorepublica/django-prodserver,1.0,0.0,25.0,Available
+claude_code,PR-weighted,27,27,71.9298245614035,75.0,3.0701754385964932,1.5957446808510696,loiane/specs-driven-development-spring-angular,2.0,0.0,1.5957446808510696,Available
+claude_code,Repository-weighted,27,27,65.91426591426593,69.76041976041977,3.8461538461538396,2.5837192503859114,ecto/vcad,1.0,0.0,2.5837192503859114,Available
+codex,PR-weighted,2,2,100.0,100.0,0.0,0.0,lininn/openflow,4.0,100.0,0.0,Available
+codex,Repository-weighted,2,2,100.0,100.0,0.0,0.0,lininn/openflow,4.0,100.0,0.0,Available
+conductor,PR-weighted,20,20,68.18181818181819,84.84848484848484,16.666666666666657,11.354508944870389,rbarcante/claude-conductor,17.0,29.41176470588235,11.354508944870389,Available
+conductor,Repository-weighted,20,20,78.86996904024768,84.13312693498452,5.263157894736835,4.206656346749227,AngelMunoz/Kipo,4.0,0.0,4.206656346749227,Available
+cursor,PR-weighted,1,0,,,,,,,,,Insufficient repositories
+cursor,Repository-weighted,1,0,,,,,,,,,Insufficient repositories
+moai,PR-weighted,1,0,,,,,,,,,Insufficient repositories
+moai,Repository-weighted,1,0,,,,,,,,,Insufficient repositories
+opencode,PR-weighted,1,0,,,,,,,,,Insufficient repositories
+opencode,Repository-weighted,1,0,,,,,,,,,Insufficient repositories
+openspec,PR-weighted,315,315,82.722371967655,86.99673558215451,4.274363614499521,3.6894032888627777,liqiongyu/agentpack,170.0,3.5294117647058822,3.6894032888627777,Available
+openspec,Repository-weighted,315,315,85.24966594304831,85.56813728062792,0.3184713375796093,0.27164488025596256,AgenticHighway/kelvinclaw,1.0,0.0,0.27164488025596256,Available
+speckit,PR-weighted,213,213,80.14440433212997,83.31360946745562,3.1692051353256545,2.290032699198008,alonf/specrew,49.0,2.0408163265306123,2.290032699198008,Available
+speckit,Repository-weighted,213,213,85.22130475197139,85.69300286517894,0.47169811320755173,0.4023145674421613,CGI-FR/IoT-Hub-Portal,1.0,0.0,0.4023145674421613,Available
+trae,PR-weighted,7,7,88.88888888888889,100.0,11.111111111111114,9.090909090909093,qq547820639/WorldQuant-BRAIN-Alpha,4.0,75.0,9.090909090909093,Available
+trae,Repository-weighted,7,7,95.83333333333333,100.0,4.166666666666671,3.5714285714285694,qq547820639/WorldQuant-BRAIN-Alpha,4.0,75.0,3.5714285714285694,Available

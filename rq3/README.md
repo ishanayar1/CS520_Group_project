@@ -90,3 +90,26 @@ classification conflicts; this run had no within-tool conflicts.
 ```bash
 python3 -m unittest discover -s rq3 -p 'test_*.py' -v
 ```
+
+## Repository-Level Analysis
+
+For the extended analysis of repository weighting, repository
+concentration, repository-clustered bootstrap intervals, and
+curated versus full dataset results, see
+[Repository-Level Analysis](repository_analysis.md).
+
+The repository-level analysis also includes:
+
+- Leave-one-repository-out sensitivity.
+- Dominant repository exclusion.
+- Minimum repository activity thresholds.
+- Repository-level co-change rate distributions.
+- Cross-tool repository overlap.
+- Shared-repository comparisons.
+- Joint clustered bootstrap comparison of OpenSpec and Spec Kit.
+
+The repository analysis documentation includes the methodology,
+results, limitations, output descriptions, and reproduction
+commands for both datasets.
+
+The combined RQ3 test suite currently contains 122 passing tests.

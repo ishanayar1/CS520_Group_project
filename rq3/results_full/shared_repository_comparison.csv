@@ -1,0 +1,17 @@
+tool_1,tool_2,repo_name,tool_1_prs,tool_2_prs,tool_1_spec_code_prs,tool_2_spec_code_prs,tool_1_rate_pct,tool_2_rate_pct,difference_pp
+claude_code,codex,lininn/openflow,3,4,3,4,100.0,100.0,0.0
+claude_code,cursor,lininn/openflow,3,2,3,2,100.0,100.0,0.0
+claude_code,opencode,lininn/openflow,3,3,3,3,100.0,100.0,0.0
+claude_code,openspec,lininn/openflow,3,3,3,3,100.0,100.0,0.0
+claude_code,speckit,gaia-react/gaia,37,5,28,4,75.67567567567568,80.0,-4.324324324324323
+claude_code,speckit,shep-ai/shep,1,22,1,19,100.0,86.36363636363636,13.63636363636364
+codex,cursor,lininn/openflow,4,2,4,2,100.0,100.0,0.0
+codex,opencode,lininn/openflow,4,3,4,3,100.0,100.0,0.0
+codex,openspec,lininn/openflow,4,3,4,3,100.0,100.0,0.0
+cursor,opencode,lininn/openflow,2,3,2,3,100.0,100.0,0.0
+cursor,openspec,lininn/openflow,2,3,2,3,100.0,100.0,0.0
+opencode,openspec,lininn/openflow,3,3,3,3,100.0,100.0,0.0
+openspec,speckit,baizhiheizi/quill,2,4,2,3,100.0,75.0,25.0
+openspec,speckit,complytime/complyctl,21,7,20,4,95.23809523809524,57.142857142857146,38.095238095238095
+openspec,speckit,ljquan/opentu,6,6,6,6,100.0,100.0,0.0
+openspec,speckit,sillsdev/FieldWorks,4,1,4,1,100.0,100.0,0.0
